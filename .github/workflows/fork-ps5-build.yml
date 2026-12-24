@@ -9,14 +9,14 @@ on:
 
 jobs:
   package:
-    runs-on: macos-15-intel
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
       - name: Install tools
-        run: brew install ninja pkgconf sdl2-compat llvm@18
+        run: /home/linuxbrew/.linuxbrew/bin/brew install llvm@18 && echo "LLVM_CONFIG=/home/linuxbrew/.linuxbrew/opt/llvm@18/bin/llvm-config" >> "$GITHUB_ENV"
       - name: Fetch dependencies
         run: scripts/fetch-deps.sh
       - name: Build root helper
